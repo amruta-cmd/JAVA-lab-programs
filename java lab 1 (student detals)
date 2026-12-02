@@ -1,0 +1,48 @@
+import java.util.Scanner; 
+class Student { 
+    String USN; 
+    String Name; 
+ 
+    void accept() { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.print("Enter USN: "); 
+        USN = sc.nextLine(); 
+ 
+        System.out.print("Enter Name: "); 
+        Name = sc.nextLine(); 
+    } 
+ 
+    void display() { 
+        System.out.println("USN: " + USN); 
+        System.out.println("Name: " + Name); 
+    } 
+} 
+ 
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.print("Enter number of students: "); 
+        int n = sc.nextInt(); 
+        sc.nextLine(); 
+ 
+        Student[] students = new Student[n]; 
+ 
+        for (int i = 0; i < n; i++) { 
+            students[i] = new Student(); 
+ 
+            System.out.println("\nEnter details of Student " + (i + 1)); 
+            students[i].accept(); 
+        } 
+ 
+        System.out.println("\n----- Student Information -----"); 
+ 
+        for (int i = 0; i < n; i++) { 
+            System.out.println("\nStudent " + (i + 1)); 
+            students[i].display(); 
+        } 
+ 
+        sc.close(); 
+    } 
+}
