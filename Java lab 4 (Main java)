@@ -1,0 +1,26 @@
+import transaction.Account; 
+import reports.TransactionReport; 
+import java.util.Scanner; 
+ 
+class Main 
+{ 
+    public static void main(String args[]) 
+    { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        Account a = new Account(101, 5000); 
+ 
+        System.out.println("Initial Balance: Rs." + a.getBalance()); 
+ 
+        System.out.print("Enter amount to deposit: "); 
+        double d = sc.nextDouble(); 
+        a.deposit(d); 
+ 
+        System.out.print("Enter amount to withdraw: "); 
+        double w = sc.nextDouble(); 
+        a.withdraw(w); 
+ 
+        TransactionReport r = new TransactionReport(); 
+        r.generateReport(a); 
+    } 
+} 
