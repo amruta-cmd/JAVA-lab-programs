@@ -1,0 +1,94 @@
+
+import java.util.*;
+
+class Student {
+    String usn, name, branch;
+    double cgpa;
+
+    Student(String usn, String name, String branch, double cgpa) {
+        this.usn = usn;
+        this.name = name;
+        this.branch = branch;
+        this.cgpa = cgpa;
+    }
+
+    void display() {
+        System.out.println(usn + " " + name + " " + branch + " " + cgpa);
+    }
+}
+
+public class CollegePlacement {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Student> list = new ArrayList<>();
+        HashMap<String, Student> map = new HashMap<>();
+
+        int ch;
+        do {
+            System.out.println("\n1.Register  2.Search  3.Remove  4.Display  5.Exit");
+            System.out.print("Enter choice: ");
+            ch = sc.nextInt();
+            sc.nextLine();
+
+            switch (ch) {
+                case 1:
+                    System.out.print("Enter USN: ");
+                    String usn = sc.nextLine();
+
+                    if (map.containsKey(usn)) {
+                        System.out.println("Student already exists");
+                        break;
+                    }
+
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Branch: ");
+                    String branch = sc.nextLine();
+
+                    System.out.print("Enter CGPA: ");
+                    double cgpa = sc.nextDouble();
+                    sc.nextLine();
+
+                    Student s = new Student(usn, name, branch, cgpa);
+                    list.add(s);
+                    map.put(usn, s);
+                    System.out.println("Registered successfully");
+                    break;
+
+                case 2:
+                    System.out.print("Enter USN: ");
+                    Student st = map.get(sc.nextLine());
+                    if (st != null) st.display();
+                    else System.out.println("Student not found");
+                    break;
+
+                case 3:
+                    System.out.print("Enter USN: ");
+                    String id = sc.nextLine();
+                    Student r = map.remove(id);
+                    if (r != null) {
+                        list.remove(r);
+                        System.out.println("Record removed");
+                    } else System.out.println("Student not found");
+                    break;
+
+                case 4:
+                    Iterator<Student> it = list.iterator();
+                    while (it.hasNext())
+                        it.next().display();
+                    break;
+
+                case 5:
+                    System.out.println("Exit");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (ch != 5);
+
+        sc.close();
+    }
+}
