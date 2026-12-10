@@ -1,0 +1,117 @@
+
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class BusRouteManagement {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        LinkedList<String> stops = new LinkedList<>();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== BUS ROUTE MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Bus Stop at Beginning");
+            System.out.println("2. Add Bus Stop at End");
+            System.out.println("3. Add Bus Stop at Specified Position");
+            System.out.println("4. Remove Bus Stop by Name");
+            System.out.println("5. Remove Bus Stop by Position");
+            System.out.println("6. Search Bus Stop");
+            System.out.println("7. Display Bus Route");
+            System.out.println("8. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter bus stop name: ");
+                    String first = sc.nextLine();
+                    stops.addFirst(first);
+                    System.out.println("Bus stop added at beginning successfully.");
+                    break;
+
+                case 2:
+                    System.out.print("Enter bus stop name: ");
+                    String last = sc.nextLine();
+                    stops.addLast(last);
+                    System.out.println("Bus stop added at end successfully.");
+                    break;
+
+                case 3:
+                    System.out.print("Enter bus stop name: ");
+                    String stop = sc.nextLine();
+
+                    System.out.print("Enter position: ");
+                    int pos = sc.nextInt();
+
+                    if (pos >= 1 && pos <= stops.size() + 1) {
+                        stops.add(pos - 1, stop);
+                        System.out.println("Bus stop added successfully.");
+                    } else {
+                        System.out.println("Invalid position.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter bus stop name to remove: ");
+                    String name = sc.nextLine();
+
+                    if (stops.remove(name)) {
+                        System.out.println("Bus stop removed successfully.");
+                    } else {
+                        System.out.println("Bus stop not found.");
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Enter position to remove: ");
+                    int removePos = sc.nextInt();
+
+                    if (removePos >= 1 && removePos <= stops.size()) {
+                        String removed = stops.remove(removePos - 1);
+                        System.out.println(removed + " removed successfully.");
+                    } else {
+                        System.out.println("Invalid position.");
+                    }
+                    break;
+
+                case 6:
+                    System.out.print("Enter bus stop name to search: ");
+                    String search = sc.nextLine();
+
+                    if (stops.contains(search)) {
+                        System.out.println("Bus stop found at position: "
+                                + (stops.indexOf(search) + 1));
+                    } else {
+                        System.out.println("Bus stop not found.");
+                    }
+                    break;
+
+                case 7:
+                    if (stops.isEmpty()) {
+                        System.out.println("No bus stops available.");
+                    } else {
+                        System.out.println("Complete Bus Route:");
+                        for (int i = 0; i < stops.size(); i++) {
+                            System.out.println((i + 1) + ". " + stops.get(i));
+                        }
+                    }
+                    break;
+
+                case 8:
+                    System.out.println("Exiting Bus Route Management System.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+
+        } while (choice != 8);
+
+        sc.close();
+    }
+}
